@@ -58,7 +58,7 @@
     hint: "Гра для Android. Якщо гра вже встановлена, натисни «Відкрити в грі».",
     ch_title: "Тебе викликали на дуель!",
     ch_lead: "Друг кидає тобі виклик у грі «Дуель з фото». Сфотографуй будь-що — і побий його бійця!",
-    ch_hint: "Якщо гра не відкрилася — встанови її, а потім додай друга за кодом {c} у вкладці «Друзі»."
+    ch_hint: "Якщо гра не відкрилася — встанови її. Коли сфотографуєш першого бійця, ви з другом отримаєте по 30 A-coin! Якщо код не підхопився сам, додай друга за кодом {c} у вкладці «Друзі»."
   } : {
     name: "Photo Duel",
     lead: "Snap any object — a slipper, a mug, a cat — and it becomes a fighter. Battle your friends!",
@@ -66,7 +66,7 @@
     hint: "An Android game. If it's already installed, tap “Open in the game”.",
     ch_title: "You've been challenged to a duel!",
     ch_lead: "A friend challenges you in Photo Duel. Snap anything and beat their fighter!",
-    ch_hint: "If the game didn't open, install it and then add your friend with the code {c} in the “Friends” tab."
+    ch_hint: "If the game didn't open, install it. When you snap your first fighter, you and your friend both get 30 A-coin! If the code wasn't picked up, add your friend with the code {c} in the “Friends” tab."
   };
   document.documentElement.lang = uk ? "uk" : "en";
   document.title = T.name;
@@ -82,6 +82,8 @@
     c.textContent = code;
     c.hidden = false;
     document.getElementById("hint").textContent = T.ch_hint.replace("{c}", code);
+    // Google Play передасть код друга в гру після встановлення (Install Referrer)
+    document.getElementById("install").href = store + "&referrer=" + encodeURIComponent("c=" + code);
     if (isAndroid) setTimeout(function () { location.href = intent; }, 400);
   }
 </script>
